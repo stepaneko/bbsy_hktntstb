@@ -1,0 +1,49 @@
+@baseUrl = http://127.0.0.1:8080/uu-hktntstb-maing01/11111111111111111111111111111111-22222222222222222222222222222222
+
+### 1. Health check (PostgreSQL + MongoDB) — expected 200
+GET {{baseUrl}}/health
+Accept: application/json
+
+### 2. List items with computed availability — expected 200
+GET {{baseUrl}}/item/list
+Accept: application/json
+
+### 3. Create loan (happy path: item-1 has total=1) — expected 200
+POST {{baseUrl}}/loan/create
+Content-Type: application/json
+
+{
+  "userId": "user-1",
+  "itemId": "item-1"
+}
+
+### 4. Create loan (conflict: item-1 is already fully reserved) — expected 409
+POST {{baseUrl}}/loan/create
+Content-Type: application/json
+
+{
+  "userId": "user-2",
+  "itemId": "item-1"
+}
+
+### 5. Create loan (invalid dtoIn: whitespace-only userId) — expected 400
+POST {{baseUrl}}/loan/create
+Content-Type: application/json
+
+{
+  "userId": "   ",
+  "itemId": "item-2"
+}
+
+### 6. Create loan (non-existent user) — expected 404
+POST {{baseUrl}}/loan/create
+Content-Type: application/json
+
+{
+  "userId": "user-does-not-exist",
+  "itemId": "item-2"
+}
+
+### 7. List loans by user — expected 200
+GET {{baseUrl}}/loan/listByUser?userId=user-1
+Accept: application/json

@@ -34,6 +34,7 @@
     "start": "uu_appg01_devkit start",
     "app:init": "node scripts/app-init.js",
     "db:seed": "node scripts/db-seed.js",
+    "db:seed:explain": "node scripts/db-seed-explain.js",
     "db:reset": "node scripts/db-reset.js",
     "verify:concurrency": "node scripts/verify-concurrency.js",
     "prettify": "uu_appg01_devkit prettify",
