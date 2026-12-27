@@ -29,3 +29,8 @@ package-lock.json
 gradle-app.setting
 gradlew
 gradlew.bat
+.env
+.agent/
+.agents/
+reports/
+coverage/
