@@ -60,7 +60,11 @@
     "uuCloudg02Swap": "uu_cloudg02-devkit swap",
     "uuCloudg02Undeploy": "uu_cloudg02-devkit undeploy",
     "uuCloudg02VulnerabilityScan": "uu_cloudg02-devkit vulnerabilityScan",
-    "uu-safe-install": "npx uu-safe-install"
+    "uu-safe-install": "npx uu-safe-install",
+    "lint": "eslint --no-error-on-unmatched-pattern app scripts test",
+    "lint:report": "eslint --no-error-on-unmatched-pattern app scripts test -f eslint-formatter-html -o reports/eslint-report.html && eslint --no-error-on-unmatched-pattern app scripts test -f json -o reports/eslint-report.json",
+    "test:report": "JEST_HTML_REPORTER_OUTPUT_PATH=reports/jest-report.html uu_appg01_devkit test --json --outputFile=reports/jest-report.json --reporters=default --reporters=jest-html-reporter",
+    "report": "npm run lint:report && npm run test:report"
   },
   "main": "app.js",
   "files": [
