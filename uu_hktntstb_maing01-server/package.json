@@ -35,6 +35,7 @@
     "app:init": "node scripts/app-init.js",
     "db:seed": "node scripts/db-seed.js",
     "db:reset": "node scripts/db-reset.js",
+    "verify:concurrency": "node scripts/verify-concurrency.js",
     "prettify": "uu_appg01_devkit prettify",
     "vulnerabilityScan": "uu_appg01_devkit vulnerabilityScan",
     "uuAppBox": "uu_appg01_devkit uuAppBox",
