@@ -2736,7 +2736,7 @@
       "asid": "11111111111111111111111111111111",
       "awid": "22222222222222222222222222222222",
       "awidLicenseOwner": "",
-      "host": "http://localhost:8080"
+      "host": "http://127.0.0.1:8080"
     },
     "dataPropertyOrder": {
       "&": ["asid", "awid", "awidLicenseOwner", "host"]
@@ -2785,5 +2785,202 @@
     "name": "uuCloud - production",
     "parentId": "env_e1d16f63ed1a7df50e96bf42827976fadec4ed1ffecc124cf70c30d56b5de959_1586440578_1592560665_1594385840_1798376054",
     "_type": "environment"
+  }, {
+    "_id": "fld_hktntstb_loans_api",
+    "created": 1766850000000,
+    "description": "Application endpoints for health, items, and loans",
+    "environment": {},
+    "environmentPropertyOrder": null,
+    "metaSortKey": -1600000000000,
+    "modified": 1766850000000,
+    "name": "Loan & Item API",
+    "parentId": "wrk_577a898263927e9661876d4866e801b3de41bf3adaf886ab8454f6cc5e100cbd_1586440578_1592560665_1594385840_1798376054",
+    "_type": "request_group"
+  }, {
+    "_id": "req_hktntstb_health",
+    "authentication": {},
+    "body": {},
+    "created": 1766850000001,
+    "description": "Verify PostgreSQL and MongoDB connectivity (expected 200)",
+    "headers": [],
+    "isPrivate": false,
+    "metaSortKey": -1600000000100,
+    "method": "GET",
+    "modified": 1766850000001,
+    "name": "GET health",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/health",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_item_list",
+    "authentication": {},
+    "body": {},
+    "created": 1766850000002,
+    "description": "List all items with computed available count (expected 200)",
+    "headers": [],
+    "isPrivate": false,
+    "metaSortKey": -1600000000090,
+    "method": "GET",
+    "modified": 1766850000002,
+    "name": "GET item/list",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/item/list",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_loan_create_ok",
+    "authentication": {},
+    "body": {
+      "mimeType": "application/json",
+      "text": "{\n  \"userId\": \"user-1\",\n  \"itemId\": \"item-1\"\n}"
+    },
+    "created": 1766850000003,
+    "description": "Create loan happy path (expected 200)",
+    "headers": [{
+      "id": "pair_hktntstb_loan_create_ok_ct",
+      "name": "Content-Type",
+      "value": "application/json"
+    }],
+    "isPrivate": false,
+    "metaSortKey": -1600000000080,
+    "method": "POST",
+    "modified": 1766850000003,
+    "name": "POST loan/create (200 happy path)",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/loan/create",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_loan_create_409",
+    "authentication": {},
+    "body": {
+      "mimeType": "application/json",
+      "text": "{\n  \"userId\": \"user-2\",\n  \"itemId\": \"item-1\"\n}"
+    },
+    "created": 1766850000004,
+    "description": "Create loan when item-1 has no available units left (expected 409)",
+    "headers": [{
+      "id": "pair_hktntstb_loan_create_409_ct",
+      "name": "Content-Type",
+      "value": "application/json"
+    }],
+    "isPrivate": false,
+    "metaSortKey": -1600000000070,
+    "method": "POST",
+    "modified": 1766850000004,
+    "name": "POST loan/create (409 itemNotAvailable)",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/loan/create",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_loan_create_400",
+    "authentication": {},
+    "body": {
+      "mimeType": "application/json",
+      "text": "{\n  \"userId\": \"   \",\n  \"itemId\": \"item-2\"\n}"
+    },
+    "created": 1766850000005,
+    "description": "Create loan with whitespace-only userId (expected 400 invalidDtoIn)",
+    "headers": [{
+      "id": "pair_hktntstb_loan_create_400_ct",
+      "name": "Content-Type",
+      "value": "application/json"
+    }],
+    "isPrivate": false,
+    "metaSortKey": -1600000000060,
+    "method": "POST",
+    "modified": 1766850000005,
+    "name": "POST loan/create (400 invalidDtoIn)",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/loan/create",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_loan_create_404",
+    "authentication": {},
+    "body": {
+      "mimeType": "application/json",
+      "text": "{\n  \"userId\": \"user-does-not-exist\",\n  \"itemId\": \"item-2\"\n}"
+    },
+    "created": 1766850000006,
+    "description": "Create loan for non-existent user (expected 404 userNotFound)",
+    "headers": [{
+      "id": "pair_hktntstb_loan_create_404_ct",
+      "name": "Content-Type",
+      "value": "application/json"
+    }],
+    "isPrivate": false,
+    "metaSortKey": -1600000000050,
+    "method": "POST",
+    "modified": 1766850000006,
+    "name": "POST loan/create (404 userNotFound)",
+    "parameters": [],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/loan/create",
+    "_type": "request"
+  }, {
+    "_id": "req_hktntstb_loan_list_by_user",
+    "authentication": {},
+    "body": {},
+    "created": 1766850000007,
+    "description": "List loans for user-1 (expected 200)",
+    "headers": [],
+    "isPrivate": false,
+    "metaSortKey": -1600000000040,
+    "method": "GET",
+    "modified": 1766850000007,
+    "name": "GET loan/listByUser",
+    "parameters": [{
+      "id": "pair_hktntstb_loan_list_user",
+      "name": "userId",
+      "value": "user-1"
+    }],
+    "parentId": "fld_hktntstb_loans_api",
+    "settingDisableRenderRequestBody": false,
+    "settingEncodeUrl": true,
+    "settingFollowRedirects": "global",
+    "settingRebuildPath": true,
+    "settingSendCookies": true,
+    "settingStoreCookies": true,
+    "url": "{{ host }}/{{ contextPath }}/{{ asid }}-{{ awid }}/loan/listByUser",
+    "_type": "request"
   }]
 }
