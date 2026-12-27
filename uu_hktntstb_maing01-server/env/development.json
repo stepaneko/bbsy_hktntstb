@@ -1,7 +1,7 @@
 {
   "port": 8080,
   "uuSubAppDataStoreMap": {
-    "primary": "mongodb://127.0.0.1:27017/hktntstbMainPrimary"
+    "primary": "mongodb://student:workshop-only@127.0.0.1:27017/uu_hktntstb?authSource=admin"
   },
   "asid_license_owner_list": ["4728-3174-6950-0000"],
   "asid": "11111111111111111111111111111111",
